@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Mi Aplicación{% endblock %}</title>
+
+  {% block head %}
+  <!-- Aquí puedes agregar CSS adicional -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  {% endblock %}
+</head>
+<body>
+  <header>
+    {% block header %}
+      <h1>Nuestra Aplicación</h1>
+    {% endblock %}
+  </header>
+
+  <nav>
+    {% block nav %}
+      <!-- Menú de navegación -->
+    {% endblock %}
+  </nav>
+
+  <main>
+    {% block content %}
+      <!-- Contenido principal -->
+    {% endblock %}
+  </main>
+
+  <footer>
+    {% block footer %}
+      &copy; 2025 - Nuestra Aplicación
+    {% endblock %}
+  </footer>
+</body>
+</html>
