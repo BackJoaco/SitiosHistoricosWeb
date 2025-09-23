@@ -1,5 +1,6 @@
 from flask import Flask
 from flask import render_template
+from src.web.controllers.users import bp as users_bp
 
 def create_app(env= "development", static_folder="../../static"):
     app = Flask(__name__, static_folder=static_folder)
@@ -19,5 +20,8 @@ def create_app(env= "development", static_folder="../../static"):
     @app.errorhandler(500)
     def internal_error(error):
         return render_template("error.html", error_code=500, message="Error interno del servidor"), 500
+
+    # Register BLueprint
+    app.register_blueprint(users_bp)
 
     return app 
